@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>choll.io — Las mejores ofertas de hoy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0e0e0f;
+    --surface: #161618;
+    --surface2: #1e1e21;
+    --border: rgba(255,255,255,0.07);
+    --accent: #ff4d00;
+    --text: #f0ede8;
+    --muted: #888;
+    --tag-bg: rgba(255,77,0,0.12);
+    --tag-color: #ff7040;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(14,14,15,0.92);
+    backdrop-filter: blur(12px); z-index: 100;
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .pill {
+    font-size: 12px; font-weight: 500; padding: 6px 14px;
+    border-radius: 99px; border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer; transition: all 0.2s;
+    background: transparent;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); background: var(--tag-bg); }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .hero { padding: 56px 32px 40px; border-bottom: 1px solid var(--border); }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; max-width: 640px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { margin-top: 14px; color: var(--muted); font-size: 15px; max-width: 480px; line-height: 1.6; }
+  .stats { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
+  .stat-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .filters { padding: 20px 32px; display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+  .grid-wrap { padding: 28px 32px; }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; cursor: pointer; transition: border-color 0.2s, transform 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:hover { border-color: rgba(255,77,0,0.35); transform: translateY(-3px); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  .card-img { height: 160px; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 48px; position: relative; overflow: hidden; }
+  .card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.4)); }
+  .badge { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--accent); color: #fff; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+  .badge.hot { background: #e8000d; }
+  .card-body { padding: 16px; }
+  .card-store { font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.35; margin-bottom: 12px; }
+  .card-prices { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .price-now { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); }
+  .price-old { font-size: 14px; color: var(--muted); text-decoration: line-through; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-tag { font-size: 11px; padding: 4px 10px; border-radius: 6px; background: var(--tag-bg); color: var(--tag-color); font-weight: 500; }
+  .card-time { font-size: 11px; color: var(--muted); }
+  .btn-ver { width: 100%; margin-top: 12px; padding: 10px; background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .btn-ver:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .featured { margin: 0 32px 28px; padding: 24px 28px; background: var(--surface); border: 1px solid rgba(255,77,0,0.25); border-radius: 20px; display: flex; gap: 24px; align-items: center; animation: fadeUp 0.3s ease both; }
+  .featured-emoji { font-size: 56px; flex-shrink: 0; }
+  .featured-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 6px; }
+  .featured-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .featured-prices { display: flex; align-items: baseline; gap: 12px; }
+  .featured-now { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; }
+  .featured-old { font-size: 16px; color: var(--muted); text-decoration: line-through; }
+  .featured-actions { margin-left: auto; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+  .btn-featured { padding: 12px 24px; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; border: none; white-space: nowrap; }
+  .btn-featured.primary { background: var(--accent); color: #fff; }
+  .btn-featured.primary:hover { background: #e63c00; }
+  .btn-featured.secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  .btn-featured.secondary:hover { border-color: var(--accent); color: var(--accent); }
+  footer {
+    margin-top: 60px; padding: 32px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; }
+  .footer-logo span { color: var(--accent); }
+  .footer-credit { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .footer-credit strong { color: var(--text); font-weight: 500; }
+  .footer-credit .sep { color: var(--border); }
+  .footer-ai { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); }
+  .ai-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @media (max-width: 600px) {
+    nav { padding: 14px 16px; }
+    .hero { padding: 36px 16px 28px; }
+    .filters { padding: 16px; }
+    .grid-wrap { padding: 20px 16px; }
+    .featured { margin: 0 16px 24px; flex-direction: column; }
+    .featured-actions { margin-left: 0; flex-direction: row; }
+    footer { padding: 24px 16px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">choll<span>.</span>io</div>
+  <div class="nav-right">
+    <button class="pill active" onclick="filterCat('all', this)">Todo</button>
+    <button class="pill" onclick="filterCat('tech', this)">Tech</button>
+    <button class="pill" onclick="filterCat('moda', this)">Moda</button>
+    <button class="pill" onclick="filterCat('hogar', this)">Hogar</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow"><span class="live-dot"></span> Actualizado automáticamente</div>
+  <h1>Las mejores<br>ofertas de <em>hoy</em></h1>
+  <p class="hero-sub">Rastreamos cientos de tiendas en tiempo real para que no te pierdas ni un chollo.</p>
+  <div class="stats">
+    <div><div class="stat-val">247</div><div class="stat-label">Ofertas activas</div></div>
+    <div><div class="stat-val">38%</div><div class="stat-label">Descuento medio</div></div>
+    <div><div class="stat-val">12</div><div class="stat-label">Añadidas hoy</div></div>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="pill active">Todas</button>
+  <button class="pill">Más de 50% dto.</button>
+  <button class="pill">Amazon</button>
+  <button class="pill">Zara</button>
+  <button class="pill">MediaMarkt</button>
+  <button class="pill">El Corte Inglés</button>
+</div>
+
+<div class="grid-wrap">
+  <div class="section-title">Oferta destacada</div>
+</div>
+
+<div class="featured">
+  <div class="featured-emoji">🎧</div>
+  <div>
+    <div class="featured-label">Chollo del día</div>
+    <div class="featured-title">Sony WH-1000XM5 — Cancelación de ruido</div>
+    <div class="featured-prices">
+      <span class="featured-now">219€</span>
+      <span class="featured-old">399€</span>
+      <span style="font-size:13px;color:var(--accent);font-weight:600">−45%</span>
+    </div>
+  </div>
+  <div class="featured-actions">
+    <button class="btn-featured primary">Ver oferta →</button>
+    <button class="btn-featured secondary">Guardar</button>
+  </div>
+</div>
+
+<div class="grid-wrap">
+  <div class="section-title">Últimas ofertas</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  <div class="footer-logo">choll<span>.</span>io</div>
+  <div class="footer-credit">
+    Creada por <strong>Sergi Zahonero</strong>
+    <span class="sep">·</span>
+    con ayuda de
+    <span class="footer-ai"><span class="ai-dot"></span> Claude</span>
+  </div>
+</footer>
+
+<script>
+const offers = [
+  { emoji:'💻', store:'Amazon', title:'MacBook Air M2 13" 8GB/256GB', now:'949€', old:'1.299€', pct:'-27%', tag:'Tech', time:'hace 5 min', hot:true },
+  { emoji:'👟', store:'Nike', title:'Air Max 90 — Edición limitada verano', now:'79€', old:'130€', pct:'-39%', tag:'Moda', time:'hace 18 min', hot:false },
+  { emoji:'📺', store:'MediaMarkt', title:'Samsung QLED 55" 4K 120Hz', now:'549€', old:'899€', pct:'-39%', tag:'Tech', time:'hace 32 min', hot:false },
+  { emoji:'🫖', store:'El Corte Inglés', title:'Cafetera Nespresso Vertuo Next', now:'69€', old:'149€', pct:'-54%', tag:'Hogar', time:'hace 1h', hot:true },
+  { emoji:'📱', store:'Amazon', title:'iPhone 15 128GB — Negro medianoche', now:'699€', old:'979€', pct:'-29%', tag:'Tech', time:'hace 1h', hot:false },
+  { emoji:'🧴', store:'Douglas', title:'Set perfumes Hugo Boss 3x50ml', now:'49€', old:'110€', pct:'-55%', tag:'Belleza', time:'hace 2h', hot:false },
+  { emoji:'🎮', store:'GAME', title:'PS5 Slim + Spider-Man 2 Bundle', now:'449€', old:'549€', pct:'-18%', tag:'Gaming', time:'hace 3h', hot:false },
+  { emoji:'🛋️', store:'IKEA', title:'Sofá KIVIK 3 plazas — Gris claro', now:'399€', old:'649€', pct:'-38%', tag:'Hogar', time:'hace 4h', hot:false },
+];
+
+function render(data) {
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  data.forEach((o, i) => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.style.animationDelay = (i * 0.06) + 's';
+    d.innerHTML = `
+      <div class="card-img">
+        <span style="position:relative;z-index:1">${o.emoji}</span>
+        <div class="badge ${o.hot?'hot':''}">${o.hot?'🔥 Hot':o.pct}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-store">${o.store}</div>
+        <div class="card-title">${o.title}</div>
+        <div class="card-prices">
+          <span class="price-now">${o.now}</span>
+          <span class="price-old">${o.old}</span>
+          <span style="font-size:12px;color:var(--accent);font-weight:600">${o.pct}</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">${o.tag}</span>
+          <span class="card-time">${o.time}</span>
+        </div>
+        <button class="btn-ver">Ver oferta</button>
+      </div>`;
+    g.appendChild(d);
+  });
+}
+
+function filterCat(cat, el) {
+  document.querySelectorAll('.nav-right .pill').forEach(p => p.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (cat === 'all') render(offers);
+  else render(offers.filter(o => o.tag.toLowerCase() === cat));
+}
+
+render(offers);
+
+document.querySelectorAll('.filters .pill').forEach(p => {
+  p.addEventListener('click', function() {
+    document.querySelectorAll('.filters .pill').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
